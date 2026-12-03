@@ -1,0 +1,38 @@
+{
+  "name": "atrv-atc",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ATRV ATC - AI air traffic control voice simulator",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "data": "node scripts/build-data.mjs",
+    "dev:client": "vite --config client/vite.config.ts",
+    "build": "vite build --config client/vite.config.ts",
+    "build:artifact": "ATRV_TARGET=artifact vite build --config client/vite.config.ts",
+    "start": "node --disable-warning=ExperimentalWarning server/index.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch server/index.js",
+    "test": "node tests/run.mjs",
+    "typecheck": "tsc -p client --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
+    "compression": "^1.8.2",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@fontsource/barlow": "^5.3.0",
+    "@fontsource/barlow-condensed": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "esbuild": "^0.25.12",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6"
+  }
+}

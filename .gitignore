@@ -1,0 +1,7 @@
+node_modules/
+.venv/
+voices/
+var/
+dist/
+data/raw/
+*.log

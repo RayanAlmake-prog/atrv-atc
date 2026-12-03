@@ -1,0 +1,4 @@
+# Offline voice services for ATRV ATC (optional but recommended)
+piper-tts==1.8.0
+faster-whisper==1.2.1
+av>=14,<16
