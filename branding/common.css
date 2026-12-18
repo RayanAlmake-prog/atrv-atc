@@ -1,0 +1,7 @@
+@font-face{font-family:Anton;src:url(Anton-Regular.ttf)}
+@font-face{font-family:Orb;src:url(Orbitron.ttf);font-weight:400 900}
+@font-face{font-family:Raj;src:url(Rajdhani-Bold.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#020b12;overflow:hidden}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(70,220,255,.55) 1.6px,transparent 2px);background-size:16px 16px}
+.grad{background:linear-gradient(180deg,#ffffff 0%,#bff4ff 30%,#3fd4ff 62%,#0a8fd6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
