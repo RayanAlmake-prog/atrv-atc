@@ -1,0 +1,51 @@
+<!doctype html><html><head><link rel="stylesheet" href="common.css"><script src="mark.js"></script>
+<style>body{width:1024px;height:1024px}svg{display:block}</style></head><body>
+<svg id="v" width="1024" height="1024" viewBox="0 0 1024 1024"></svg>
+<script>
+const v=new URLSearchParams(location.search).get('v')||'a';
+const grain=`<filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0"/></filter>`;
+const markG=`<linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bdf3ff"/><stop offset=".45" stop-color="#38c8ff"/><stop offset="1" stop-color="#1667e0"/></linearGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
+const mark=(s,x,y,fill='url(#mg)',glow=true,cut='#000')=>`<mask id="mk${x}"><rect x="-2000" y="-2000" width="5000" height="5000" fill="#fff"/><path d="M-40,150 L380,40" stroke="#000" stroke-width="9"/></mask><g ${glow?'filter="url(#glow)"':''}><g transform="translate(${x},${y}) skewX(-12) scale(${s})" fill="${fill}" mask="url(#mk${x})">${MARK}</g></g>`;
+const M=(fill,glow)=>mark(1.7,265,342,fill,glow);
+let s='';
+const spark=(cx,cy,a0,a1)=>{let o=`<circle cx="${cx}" cy="${cy}" r="120"/>`;for(let i=0;i<=6;i++){const a=(a0+8+i*(a1-a0-16)/6)*Math.PI/180,r1=150,r2=i%2?205:240;o+=`<line x1="${cx+Math.cos(a)*r1}" y1="${cy+Math.sin(a)*r1}" x2="${cx+Math.cos(a)*r2}" y2="${cy+Math.sin(a)*r2}"/>`}return o};
+if(v==='a'){ // ring style
+ s=`<defs>${grain}${markG}<radialGradient id="bg" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#0b2f4a"/><stop offset=".55" stop-color="#060d16"/><stop offset="1" stop-color="#04070c"/></radialGradient></defs>
+ <rect width="1024" height="1024" fill="url(#bg)"/>
+ <path d="M250,40 C420,300 380,520 560,640 S700,900 640,1024" stroke="#2fb8ff" stroke-width="3" fill="none" opacity=".55"/>
+ <path d="M660,40 C720,260 600,420 470,560 S420,820 520,1024" stroke="#2fb8ff" stroke-width="2" fill="none" opacity=".35"/>
+ <path d="M-20,300 C300,380 420,620 260,1024 L-20,1024 Z" fill="#0b1a28" opacity=".7"/>
+ <path d="M1044,200 C780,360 760,560 900,1024 L1044,1024 Z" fill="#0a1622" opacity=".6"/>
+ <circle cx="512" cy="512" r="440" fill="none" stroke="#2fc4ff" stroke-width="44"/>
+ <circle cx="512" cy="512" r="440" fill="none" stroke="#9fe9ff" stroke-width="44" opacity=".15" stroke-dasharray="120 900"/>
+ ${M()}
+ <rect width="1024" height="1024" filter="url(#g)"/>`;
+}
+if(v==='b'){ // glow, no ring
+ s=`<defs>${grain}${markG}<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2a55"/><stop offset=".55" stop-color="#0b0f2a"/><stop offset="1" stop-color="#05060f"/></linearGradient>
+ <radialGradient id="hl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#4fb6ff" stop-opacity=".45"/><stop offset="1" stop-color="#4fb6ff" stop-opacity="0"/></radialGradient>
+ <filter id="bl"><feGaussianBlur stdDeviation="30"/></filter></defs>
+ <rect width="1024" height="1024" fill="url(#bg)"/>
+ <path d="M120,-20 L300,-20 L200,1044 L60,1044 Z" fill="#7fa8d8" opacity=".22" filter="url(#bl)"/>
+ <path d="M330,-20 L380,-20 L300,700 L270,700 Z" fill="#a9d0ff" opacity=".25" filter="url(#bl)"/>
+ <circle cx="512" cy="520" r="330" fill="url(#hl)"/>
+ ${M()}
+ <g stroke="#6fc8ff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".9">${spark(1010,20,90,180)}${spark(15,1005,270,360)}</g>
+ <rect width="1024" height="1024" filter="url(#g)"/>`;
+}
+if(v==='c'){ // disc on colored bg with name
+ s=`<defs>${grain}<linearGradient id="mw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b8e9ff"/></linearGradient>
+ <clipPath id="cp"><circle cx="512" cy="512" r="440"/></clipPath>
+ <path id="arc" d="M130,850 C360,990 660,1000 960,870"/></defs>
+ <rect width="1024" height="1024" fill="#2fb4f0"/>
+ <circle cx="512" cy="512" r="440" fill="#05080c"/>
+ <g clip-path="url(#cp)" fill="none" stroke="#1a2430" stroke-width="40">
+  <path d="M0,330 L1024,140"/><path d="M0,690 L1024,500"/><path d="M380,180 L560,0"/></g>
+ <path d="M40,690 C300,880 650,920 1024,740 L1024,1024 L0,1024 Z" fill="#2fb4f0"/>
+ <text font-family="Anton" font-size="105" fill="#05080c" letter-spacing="22"><textPath href="#arc" startOffset="50%" text-anchor="middle">2KLAXZ</textPath></text>
+ <g transform="rotate(-14 512 440)">${mark(1.45,290,300,'url(#mw)',false)}</g>
+ <rect width="1024" height="1024" filter="url(#g)"/>`;
+}
+document.getElementById('v').innerHTML=s;
+</script></body></html>
