@@ -1,0 +1,57 @@
+<!doctype html><html><head><style>
+@font-face{font-family:Orb;src:url(Orbitron.ttf);font-weight:400 900}
+*{margin:0;padding:0}body{background:#05070b;overflow:hidden}svg{display:block}
+</style></head><body><svg id="v"></svg><script>
+const P=new URLSearchParams(location.search).get('p');
+const SZ={logo:[1024,1024],banner:[1920,480],offline:[1920,1080],socials:[1920,200]}[P];
+const [W,H]=SZ;const v=document.getElementById('v');v.setAttribute('width',W);v.setAttribute('height',H);
+// original heavy 2K monogram, 380x200 grid
+const MARK=`<path d="M0,0 H170 V122 H60 V154 H170 V200 H0 V80 H110 V46 H0 Z"/><path d="M190,0 H246 V200 H190 Z"/><path d="M246,78 L310,0 H382 L292,100 L382,200 H310 L246,122 Z"/>`;
+const SHADE=`<path d="M0,0 H170 V46 H0 Z M190,0 H246 V46 H190 Z M310,0 H382 L343,46 H272 Z" fill="#fff" opacity=".16"/>`;
+let n=0;
+const mark=(cx,cy,s,{glow=true,op=1}={})=>{n++;const w=380*s,h=200*s;
+ return `<g opacity="${op}" ${glow?'filter="url(#glow)"':''}><g transform="translate(${cx-w/2+0.18*h},${cy-h/2}) skewX(-20) scale(${s})">
+ <g fill="url(#mg)">${MARK}</g>${SHADE}
+ <path d="M232,-10 L262,-10 L210,210 L180,210 Z" fill="#05070b" opacity="0"/></g></g>`};
+const defs=`<defs>
+<linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fe6ff"/><stop offset=".5" stop-color="#1e9bff"/><stop offset="1" stop-color="#0b3ea8"/></linearGradient>
+<linearGradient id="sl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fd0ff"/><stop offset="1" stop-color="#0d55c9"/></linearGradient>
+<radialGradient id="hl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#1d8fff" stop-opacity=".45"/><stop offset="1" stop-color="#1d8fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#04060a"/></linearGradient>
+<filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="14" result="b"/><feColorMatrix in="b" values="0 0 0 0 .1 0 0 0 0 .6 0 0 0 0 1 0 0 0 .8 0" result="c"/><feMerge><feMergeNode in="c"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0"/></filter>
+</defs>`;
+const bg=`<rect width="${W}" height="${H}" fill="url(#bg)"/>`;
+const grain=`<rect width="${W}" height="${H}" filter="url(#g)"/>`;
+const arc=(cx,cy,r,a0,a1,sw,op)=>{const p=a=>[cx+r*Math.cos(a*Math.PI/180),cy+r*Math.sin(a*Math.PI/180)];const[a,b]=[p(a0),p(a1)];
+ return `<path d="M${a} A${r},${r} 0 ${a1-a0>180?1:0} 1 ${b}" fill="none" stroke="#1e9bff" stroke-width="${sw}" opacity="${op}" stroke-linecap="round"/>`};
+const circ=(cx,cy,r)=>`<circle cx="${cx}" cy="${cy}" r="${r+18}" fill="#05070b"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="#0a0f18" stroke="url(#sl)" stroke-width="${r*.07}"/>
+ <circle cx="${cx}" cy="${cy}" r="${r*.8}" fill="url(#hl)"/>${mark(cx,cy,r*1.15/380)}`;
+const slashes=(x,y,h,k=1)=>`<g fill="url(#sl)"><path d="M${x},${y} h${h*.55} l${-h*.55},${h} h${-h*.55} Z"/><path d="M${x+h*.62},${y} h${h*.22} l${-h*.55},${h} h${-h*.22} Z" opacity=".55"/></g>`;
+let s=defs+bg;
+if(P==='logo'){s+=`<rect width="1024" height="1024" fill="url(#hl)"/>${arc(512,512,470,200,320,4,.35)}${arc(512,512,470,20,140,4,.35)}${circ(512,512,400)}`}
+if(P==='banner'){
+ s+=`<circle cx="1480" cy="240" r="380" fill="url(#hl)"/>${arc(1480,240,330,150,250,5,.5)}${arc(1480,240,400,160,230,3,.3)}${arc(1480,240,330,-20,40,5,.4)}
+ <path d="M1000,0 L1110,0 L1020,480 L910,480 Z" fill="#0d1626" opacity=".8"/>
+ ${mark(1480,240,0.85)}
+ <g transform="translate(0,0)"><path d="M120,-10 H520 L380,180 H260 L190,300 H60 Z" fill="url(#sl)"/><path d="M60,300 H190 L60,490 H-80 Z" fill="url(#sl)" opacity=".7"/>
+ <path d="M560,-10 H620 L330,490 H270 Z" fill="#1e9bff" opacity=".25"/></g>
+ ${circ(400,265,150)}
+ <text x="600" y="300" font-family="Orb" font-weight="900" font-size="96" fill="#fff" letter-spacing="6" font-style="italic">2KLAXZ</text>
+ <text x="606" y="360" font-family="Orb" font-weight="600" font-size="32" fill="#3fc0ff" letter-spacing="18">RAYAN • LIVE</text>`}
+if(P==='offline'){
+ s+=`<rect x="60" y="60" width="1800" height="960" rx="28" fill="#070b12" stroke="#16263c" stroke-width="3"/>
+ <circle cx="960" cy="520" r="520" fill="url(#hl)"/>
+ ${arc(960,540,470,150,260,6,.55)}${arc(960,540,560,165,235,3,.3)}${arc(960,540,470,-30,60,6,.45)}${arc(960,540,560,-15,45,3,.3)}
+ <path d="M1700,700 L1860,460 V1020 H1560 Z" fill="url(#sl)"/>
+ <path d="M60,240 L200,60 H300 L60,380 Z" fill="url(#sl)" opacity=".8"/>
+ ${mark(960,500,1.6)}
+ <text x="960" y="760" text-anchor="middle" font-family="Orb" font-weight="800" font-size="54" fill="#fff" letter-spacing="26">OFFLINE</text>
+ <text x="960" y="820" text-anchor="middle" font-family="Orb" font-weight="500" font-size="28" fill="#3fc0ff" letter-spacing="10">FOLLOW 2KLAXZ FOR THE NEXT STREAM</text>`}
+if(P==='socials'){
+ const lab=(x,t)=>`<text x="${x}" y="112" text-anchor="middle" font-family="Orb" font-weight="700" font-size="26" fill="#3fc0ff" letter-spacing="2">${t}</text>`;
+ s+=`<rect x="0" y="30" width="1920" height="140" fill="#080d16"/><rect x="0" y="30" width="1920" height="3" fill="#1e9bff" opacity=".5"/><rect x="0" y="167" width="1920" height="3" fill="#1e9bff" opacity=".5"/>
+ <path d="M0,30 H120 L50,170 H-70 Z" fill="url(#sl)"/><path d="M140,30 H180 L110,170 H70 Z" fill="url(#sl)" opacity=".5"/>
+ ${lab(420,'TIKTOK / 2KLAXZ')}${lab(760,'INSTA / 2KLAXZ')}${mark(1060,100,0.4)}${lab(1370,'SNAP / 2KLAXZ')}${lab(1700,'X / 2KLAXZ')}`}
+v.innerHTML=s+grain;
+</script></body></html>
